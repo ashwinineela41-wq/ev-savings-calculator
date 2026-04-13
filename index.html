@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EV Savings Calculator ⚡</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge">⚡ Go Electric. Save More.</div>
+      <h1>EV <span class="accent">Savings</span><br/>Calculator</h1>
+      <p class="subtitle">Find out how much you save by switching from petrol to an Electric Vehicle — monthly, yearly, and over 5 years.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="car-wrap">
+        <div class="car">🚗</div>
+        <div class="bolt">⚡</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CALCULATOR SECTION -->
+  <main>
+    <section class="calculator-section">
+      <div class="container">
+        <h2 class="section-title">Enter Your Details</h2>
+
+        <div class="card-grid">
+
+          <!-- PETROL CARD -->
+          <div class="card petrol-card">
+            <div class="card-header">
+              <span class="icon">⛽</span>
+              <h3>Petrol Car</h3>
+            </div>
+            <div class="form-group">
+              <label>Daily Distance Driven (km)</label>
+              <input type="number" id="distance" placeholder="e.g. 40" min="1"/>
+            </div>
+            <div class="form-group">
+              <label>Petrol Mileage (km/litre)</label>
+              <input type="number" id="petrolMileage" placeholder="e.g. 15" min="1"/>
+            </div>
+            <div class="form-group">
+              <label>Petrol Price (₹/litre)</label>
+              <input type="number" id="petrolPrice" placeholder="e.g. 105" min="1"/>
+            </div>
+          </div>
+
+          <!-- EV CARD -->
+          <div class="card ev-card">
+            <div class="card-header">
+              <span class="icon">⚡</span>
+              <h3>Electric Vehicle</h3>
+            </div>
+            <div class="form-group">
+              <label>EV Efficiency (km/kWh)</label>
+              <input type="number" id="evEfficiency" placeholder="e.g. 6" min="1"/>
+            </div>
+            <div class="form-group">
+              <label>Electricity Cost (₹/kWh)</label>
+              <input type="number" id="electricityCost" placeholder="e.g. 8" min="1"/>
+            </div>
+            <div class="form-group">
+              <label>Monthly Maintenance (₹)</label>
+              <input type="number" id="evMaintenance" placeholder="e.g. 500" min="0"/>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="calc-btn" onclick="calculate()">
+          <span>Calculate My Savings</span>
+          <span class="arrow">→</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section class="results-section" id="results" style="display:none;">
+      <div class="container">
+        <h2 class="section-title">Your Savings Breakdown</h2>
+
+        <div class="results-grid">
+          <div class="result-card green" id="monthly-card">
+            <div class="result-label">Monthly Savings</div>
+            <div class="result-value" id="monthlySavings">₹0</div>
+            <div class="result-sub">per month</div>
+          </div>
+          <div class="result-card teal" id="yearly-card">
+            <div class="result-label">Yearly Savings</div>
+            <div class="result-value" id="yearlySavings">₹0</div>
+            <div class="result-sub">per year</div>
+          </div>
+          <div class="result-card blue" id="fiveyear-card">
+            <div class="result-label">5-Year Savings</div>
+            <div class="result-value" id="fiveYearSavings">₹0</div>
+            <div class="result-sub">over 5 years</div>
+          </div>
+          <div class="result-card orange" id="co2-card">
+            <div class="result-label">CO₂ Reduced</div>
+            <div class="result-value" id="co2Saved">0 kg</div>
+            <div class="result-sub">per year</div>
+          </div>
+        </div>
+
+        <!-- COMPARISON TABLE -->
+        <div class="comparison-wrap">
+          <h3>Monthly Cost Comparison</h3>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>⛽ Petrol Car</th>
+                <th>⚡ Electric Car</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-body">
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BAR CHART -->
+        <div class="chart-wrap">
+          <h3>Yearly Cost Over 5 Years</h3>
+          <div class="bar-chart" id="bar-chart"></div>
+          <div class="chart-legend">
+            <span class="legend-item petrol-legend">⛽ Petrol</span>
+            <span class="legend-item ev-legend">⚡ EV</span>
+          </div>
+        </div>
+
+        <div class="verdict-box" id="verdict-box">
+          <div class="verdict-icon">🎉</div>
+          <div class="verdict-text" id="verdict-text"></div>
+        </div>
+
+        <button class="reset-btn" onclick="resetForm()">↩ Recalculate</button>
+
+      </div>
+    </section>
+
+    <!-- WHY EV SECTION -->
+    <section class="why-section">
+      <div class="container">
+        <h2 class="section-title">Why Switch to EV?</h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">💸</div>
+            <h4>Lower Running Cost</h4>
+            <p>Electricity is far cheaper per km than petrol, saving you thousands every year.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🔧</div>
+            <h4>Less Maintenance</h4>
+            <p>EVs have fewer moving parts — no oil changes, no clutch wear, no exhaust repairs.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🌍</div>
+            <h4>Zero Emissions</h4>
+            <p>EVs produce zero tailpipe emissions, reducing air pollution in your city.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">🤫</div>
+            <h4>Smooth & Silent</h4>
+            <p>Electric motors are whisper-quiet and provide instant torque for a smooth ride.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>⚡ EV Savings Calculator &nbsp;|&nbsp; Built with HTML, CSS & JavaScript &nbsp;|&nbsp; A one-day web project</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
