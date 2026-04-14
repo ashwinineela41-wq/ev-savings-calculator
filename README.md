@@ -119,9 +119,5 @@ CO₂/Year = (Distance / Mileage) × 365 × 2.3 kg
 
 India is rapidly transitioning to electric vehicles. Tools that help people understand the **financial and environmental benefits** of EVs are essential for driving adoption. This calculator makes that comparison simple, visual, and accessible to everyone.
 
----
 
-##  License
-
-MIT License — free to use, modify, and distribute.
 
